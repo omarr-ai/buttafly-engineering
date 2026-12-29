@@ -14,6 +14,12 @@ The product's source code is private. This repository explains how it works, whi
 
 [Website](https://buttafly.com) · [About me](https://github.com/omarr-ai)
 
+| Explore | Circles | Signals | Stories |
+|:---:|:---:|:---:|:---:|
+| <img src="assets/explore.jpg" alt="Explore: events in Doha that friends are going to."> | <img src="assets/circles.jpg" alt="Circles: private groups, each showing who is going to an event."> | <img src="assets/signals.jpg" alt="Signals: a short post, Coffee at Msheireb before work, join me."> | <img src="assets/story.jpg" alt="A story from a day out, with a reply box."> |
+
+<sub>Real screens from the app, filled with sample people, events and numbers.</sub>
+
 ## What it does
 
 | Part | What it's for |
@@ -47,15 +53,23 @@ The app works in English and Arabic, including right-to-left layouts.
 
 ### 1. Privacy that holds on every screen
 
+<img src="assets/event.jpg" alt="An event page. Fly low hides you from the guest list, and arrival detection tells the host you arrived, not where you are." width="270" align="right">
+
 One event can appear on the map, in search, in a chat, on a profile and in an answer from the assistant. If each screen decides for itself who may see it, sooner or later one of them gets it wrong.
 
 So the question "may this person see this?" is answered by shared rules instead of by each screen. Events have a visibility rule. Signals have a second one, for four audiences: everyone, friends, close friends or a single Circle. The rules run on the server, mostly inside the database query itself, so hidden content is filtered out before it reaches the app.
 
 Sharing needed a rule of its own: **a repost can never reach a wider audience than the original.** Something posted to friends can be passed on to close friends, but not to everyone. A post made for close friends or for a Circle can't be reposted at all.
 
+The same thinking reaches the event page. **Fly low** takes you off the guest list, while hosts and close friends still see you. With arrival detection, the host sees *Arrived*, never your location.
+
 **The trade-off:** queries are longer and harder to write, and each new feature has to adopt the shared rules. In return, each rule has one place to check and one place to fix.
 
+<br clear="right">
+
 ### 2. The last spot, and the busy door
+
+<img src="assets/pass.jpg" alt="An entry pass. The code appears on the day of the event, and check-in unlocks at the door." width="270" align="right">
 
 Two people tap "Going" on the last spot at the same moment. If the server reads the count, sees one spot left and then saves, both get in.
 
@@ -67,6 +81,8 @@ The decision itself, such as *checked in*, *already inside*, *wrong event* or *o
 
 **The trade-off:** the database does more of the work, and those few lines have to be exactly right. I prefer that to apologising to a guest at the door.
 
+<br clear="right">
+
 ### 3. An assistant that can act, but can't make things up
 
 A language model writes fluent sentences, including false ones. In a chat that's annoying. In an app that sends invitations and changes RSVPs, it's a real problem.
@@ -74,6 +90,8 @@ A language model writes fluent sentences, including false ones. In a chat that's
 <p align="center">
   <img src="assets/assistant.svg" alt="How the assistant works: a request goes to the model, tools read real data, the person sees a card and says yes, and only then does the app act." width="100%">
 </p>
+
+<img src="assets/concierge.jpg" alt="Concierge asks which Circle to plan for and shows two events as cards." width="270" align="right">
 
 Three decisions keep Concierge honest:
 
@@ -84,6 +102,8 @@ Three decisions keep Concierge honest:
 Some questions don't need a model at all. "What are my friends doing?" is answered directly from data. If the model is unavailable, a simpler rule-based assistant takes over in both languages.
 
 **The trade-off:** one more tap before something happens, and more engineering around the model than inside it. I think that's the right balance for software that acts on someone's behalf.
+
+<br clear="right">
 
 ### 4. Group calls without a media server
 
