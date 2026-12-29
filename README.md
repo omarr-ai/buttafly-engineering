@@ -8,6 +8,8 @@ Plans start in a group chat, the event sits in a story, the address arrives as a
 
 **Buttafly is a social app that keeps all of it in one place:** the people, the plan, the map, the door and the memories afterwards. I'm its CTO, and I built the app: the mobile client, the backend, the real-time layer, the AI assistant and the web dashboards.
 
+It has taken more than six months of work so far, and 1,836 commits.
+
 The product's source code is private. This repository explains how it works, which problems were hard, and what I traded away to solve them.
 
 [Website](https://buttafly.com) · [About me](https://github.com/omarr-ai)
